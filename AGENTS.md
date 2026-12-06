@@ -4,8 +4,8 @@ Package `avscan` asks the machine's antivirus about a folder of files: Windows A
 
 ## Gate
 
-`gate` is the command. Each override in `.gate.toml` is there because a runner
-cannot resolve that check from PATH.
+`gate` is the command. Each override in `.gate.toml` except `test` (the per-package coverage floor) is there
+because a runner cannot resolve that check from PATH.
 
 No test here proves an AMSI detection on CI: a hosted Windows runner has Defender's real-time protection off, so `TestAMSIFlagsTheMicrosoftTestSample` skips when the sample comes back clean and real-time is off, and the job proves only that a session opens and a clean folder reads clean. The AMSI and `SecurityCenterProducts` tests run only in the `windows-latest` job; the clamd and command tests run on both legs, and the `sh`-based command tests skip on Windows.
 
