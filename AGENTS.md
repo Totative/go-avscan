@@ -4,8 +4,7 @@ Package `avscan` asks the machine's antivirus about a folder of files: Windows A
 
 ## Gate
 
-`gate` is the command. Each override in `.gate.toml` is there because a runner
-cannot resolve that check from PATH.
+`gate` is the command.
 
 No test here proves an AMSI detection on CI: a hosted Windows runner has Defender's real-time protection off, so `TestAMSIFlagsTheMicrosoftTestSample` skips when the sample comes back clean and real-time is off, and the job proves only that a session opens and a clean folder reads clean. The AMSI and `SecurityCenterProducts` tests run only in the `windows-latest` job; the clamd and command tests run on both legs, and the `sh`-based command tests skip on Windows.
 
@@ -29,6 +28,9 @@ No test here proves an AMSI detection on CI: a hosted Windows runner has Defende
 | `avscan.go` | `ErrNoScanner`, `Detection`, `Scanner`, and the `os.Root` walk |
 | `clamd.go` | `Clamd`, `ErrTooLarge`, INSTREAM, reply parsing, connection bounds |
 | `command.go` | `Command`, command-line splitting |
+| `open_unix.go`, `open_other.go` | The non-blocking open flag (zero off Unix) |
+| `peer_linux.go`, `peer_other.go` | Peer-credential check of a default-list socket (always false off Linux) |
+| `amsi_result.go` | AMSI scan-result classification |
 | `owner_unix.go`, `owner_other.go` | Default-socket owner check (root or a system account; always false off Unix) |
 | `amsi_windows.go`, `amsi_other.go` | `AMSI` through `amsi.dll`; the stub that returns `ErrNoScanner` |
 | `product_windows.go`, `product_other.go` | `SecurityCenterProducts` through PowerShell; the stub |
