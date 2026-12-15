@@ -6,6 +6,8 @@ Notable changes to `go-avscan`. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-15
+
 ### Added
 
 - `Command.DetectionCodes` and `avscan -detection-codes` list the scanner exit codes that count as a detection.
