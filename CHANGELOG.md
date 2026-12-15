@@ -6,6 +6,11 @@ Notable changes to `go-avscan`. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `Command.DetectionCodes` and `avscan -detection-codes` list the scanner exit codes that count as a detection.
+- `ScanError` carries the scanner's `ExitCode`.
+
 ### Fixed
 
 - `avscan -command` reported a scanner error (clamscan exits 2) as `FOUND` with exit 1. Only exit 1 is a detection now, and `-detection-codes` lists others.
