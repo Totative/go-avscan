@@ -11,7 +11,7 @@ tool (
 )
 
 require (
-	github.com/Rethunk-Tech/go-desktopenv v0.9.3
+	github.com/Rethunk-Tech/go-desktopenv v0.9.4
 	golang.org/x/sys v0.51.0
 )
 
@@ -61,7 +61,7 @@ require (
 	github.com/charithe/durationcheck v0.0.11 // indirect
 	github.com/charmbracelet/colorprofile v0.4.3 // indirect
 	github.com/charmbracelet/ultraviolet v0.0.0-20261204153200-39a299002c94 // indirect
-	github.com/charmbracelet/x/ansi v0.12.0 // indirect
+	github.com/charmbracelet/x/ansi v0.12.1 // indirect
 	github.com/charmbracelet/x/term v0.2.2 // indirect
 	github.com/charmbracelet/x/termios v0.1.1 // indirect
 	github.com/charmbracelet/x/windows v0.2.2 // indirect
