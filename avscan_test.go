@@ -328,7 +328,7 @@ func TestCommandSingleQuotedPathReachesTheScannerBare(t *testing.T) {
 	t.Parallel()
 	script := filepath.Join(t.TempDir(), "scan.sh")
 	body := "#!/bin/sh\n[ -d \"$1\" ] || exit 0\necho \"$1\"\nexit 1\n"
-	if err := os.WriteFile(script, []byte(body), 0o700); err != nil { //nolint:gosec // G306: a test script the test runs
+	if err := os.WriteFile(script, []byte(body), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	dir := t.TempDir()
