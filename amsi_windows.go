@@ -59,19 +59,19 @@ func (a AMSI) Scan(ctx context.Context, dir string) (Detection, bool, error) {
 		return Detection{}, false, err
 	}
 	var actx uintptr
-	if hr, _, _ := amsiInitialize.Call(uintptr(unsafe.Pointer(app)), uintptr(unsafe.Pointer(&actx))); hr != 0 { //nolint:gosec // G103: the conversion stays in the Call so its //go:uintptrescapes keeps the target alive
+	if hr, _, _ := amsiInitialize.Call(uintptr(unsafe.Pointer(app)), uintptr(unsafe.Pointer(&actx))); hr != 0 {
 		return Detection{}, false, fmt.Errorf("%w: AmsiInitialize HRESULT 0x%x", ErrNoScanner, hr)
 	}
 	defer func() { _, _, _ = amsiUninitialize.Call(actx) }()
 	var session uintptr
-	if hr, _, _ := amsiOpenSession.Call(actx, uintptr(unsafe.Pointer(&session))); hr != 0 { //nolint:gosec // G103: the conversion stays in the Call so its //go:uintptrescapes keeps the target alive
+	if hr, _, _ := amsiOpenSession.Call(actx, uintptr(unsafe.Pointer(&session))); hr != 0 {
 		return Detection{}, false, fmt.Errorf("AmsiOpenSession: HRESULT 0x%x", hr)
 	}
 	defer func() { _, _, _ = amsiCloseSession.Call(actx, session) }()
 	// The no-provider answer only comes from AmsiScanBuffer, which an empty folder never reaches, so probe once.
 	probe := []byte{0}
 	var probeResult uint32
-	hr, _, _ := amsiScanBuffer.Call(actx, uintptr(unsafe.Pointer(&probe[0])), 1, 0, session, uintptr(unsafe.Pointer(&probeResult))) //nolint:gosec // G103: the conversion stays in the Call so its //go:uintptrescapes keeps the target alive
+	hr, _, _ := amsiScanBuffer.Call(actx, uintptr(unsafe.Pointer(&probe[0])), 1, 0, session, uintptr(unsafe.Pointer(&probeResult)))
 	if hr&0xFFFFFFFF == amsiNotReady {
 		return Detection{}, false, fmt.Errorf("%w: AmsiScanBuffer: no provider answered", ErrNoScanner)
 	}
@@ -127,8 +127,8 @@ func scanFileAMSI(ctx context.Context, actx, session uintptr, root *os.Root, rel
 		buf, err := view.next()
 		if len(buf) > 0 {
 			var result uint32
-			hr, _, _ := amsiScanBuffer.Call(actx, uintptr(unsafe.Pointer(&buf[0])), uintptr(len(buf)), //nolint:gosec // G103: the conversion stays in the Call so its //go:uintptrescapes keeps the target alive
-				uintptr(unsafe.Pointer(name)), session, uintptr(unsafe.Pointer(&result))) //nolint:gosec // G103: the conversion stays in the Call so its //go:uintptrescapes keeps the target alive
+			hr, _, _ := amsiScanBuffer.Call(actx, uintptr(unsafe.Pointer(&buf[0])), uintptr(len(buf)),
+				uintptr(unsafe.Pointer(name)), session, uintptr(unsafe.Pointer(&result)))
 			if hr&0xFFFFFFFF == amsiNotReady {
 				return false, fmt.Errorf("%w: AmsiScanBuffer: no provider answered", ErrNoScanner)
 			}
