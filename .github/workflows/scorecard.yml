@@ -1,13 +1,10 @@
 name: Scorecard
 on:
-  push:
-    branches: [main]
   branch_protection_rule:
   schedule:
     - cron: "23 6 * * 1"
 permissions: {}
-
-# A newer push makes the older run's verdict worthless, so it cancels that run rather than racing it.
+# A newer push makes the older run's verdict worthless, so it cancels that run.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
